@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Maze Runner</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            cursor: none;
+        }
+        
+        #gameContainer {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        #ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            color: #fff;
+            font-size: 24px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        #instructions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 1001;
+            max-width: 400px;
+        }
+        
+        #instructions h2 {
+            color: #00ff88;
+            margin-bottom: 20px;
+        }
+        
+        #instructions button {
+            background: #00ff88;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        #instructions button:hover {
+            background: #00cc66;
+            transform: scale(1.05);
+        }
+        
+        #gameOver {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9);
+            color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 1002;
+            display: none;
+        }
+        
+        #gameOver.win {
+            border: 3px solid #00ff88;
+        }
+        
+        #gameOver.lose {
+            border: 3px solid #ff4444;
+        }
+        
+        #gameOver h2 {
+            margin-bottom: 20px;
+        }
+        
+        #gameOver button {
+            background: #00ff88;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        
+        #gameOver button:hover {
+            transform: scale(1.05);
+        }
+        
+        #minimap {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            height: 200px;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            z-index: 1000;
+        }
+        
+        #progress {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            height: 20px;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            z-index: 1000;
+        }
+        
+        #progressBar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4444, #ffaa00, #00ff88);
+            border-radius: 8px;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="ui">
+            <div>Time: <span id="timer">60</span>s</div>
+            <div>Coins: <span id="coins">0</span></div>
+            <div>Find the Exit!</div>
+        </div>
+        
+        <div id="instructions">
+            <h2>🏃‍♂️ 3D Maze Runner</h2>
+            <p><strong>WASD</strong> - Move around</p>
+            <p><strong>Mouse</strong> - Look around</p>
+            <p><strong>Goal:</strong> Find the glowing exit before time runs out!</p>
+            <p><strong>Coins:</strong> Collect golden coins to add +10 seconds each!</p>
+            <p><strong>Time Limit:</strong> 60 seconds</p>
+            <button onclick="startGame()">Start Game</button>
+        </div>
+        
+        <div id="gameOver">
+            <h2 id="gameOverTitle">Game Over</h2>
+            <p id="gameOverText">You ran out of time!</p>
+            <button onclick="restartGame()">Try Again</button>
+            <button onclick="showInstructions()">Main Menu</button>
+        </div>
+        
+        <canvas id="minimap"></canvas>
+        
+        <div id="progress">
+            <div id="progressBar"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
